@@ -1,0 +1,19 @@
+flowchart TB
+    R["Sanitized requirement"] --> A["Copilot Requirement Analyst"]
+    A --> D["Draft analysis, traceability, open questions"]
+    D --> G{"Human approval"}
+    G -->|Approved| S["Copilot Scenario Generator"]
+    S --> F["Cucumber feature with REQ, AC, TC tags"]
+    F --> I["Copilot Java Implementer"]
+    I --> C["LoginFixture, page objects, UI and API clients"]
+    C --> M["Maven + Cucumber + Playwright Java"]
+    M --> APP["Local demo web app"]
+    M --> GQL["GraphQL OTP API"]
+    GQL --> WM["WireMock OTP service"]
+    M --> BROWSER["Shared Chromium, isolated context and page per UI scenario"]
+    BROWSER --> APP
+    M --> CI["GitHub Actions"]
+    CI --> REP["Cucumber HTML and JSON reports"]
+    COP["Copilot Agent"] <-->|"Optional MCP exploration"| MCP["Playwright MCP"]
+    MCP --> MCP_BROWSER["Separate MCP browser session"]
+    MCP_BROWSER --> APP

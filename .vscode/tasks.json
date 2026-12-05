@@ -1,0 +1,61 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "POC: Scan files before using AI",
+      "type": "shell",
+      "command": "python3",
+      "args": ["scripts/data_guard.py", "."],
+      "windows": {
+        "command": "py",
+        "args": ["-3", "scripts/data_guard.py", "."]
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "POC: Install Playwright Chromium",
+      "type": "shell",
+      "command": "mvn",
+      "args": [
+        "-B",
+        "-Dexec.classpathScope=test",
+        "exec:java",
+        "-Dexec.mainClass=com.microsoft.playwright.CLI",
+        "-Dexec.args=install chromium"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "POC: Run login fixture check",
+      "type": "shell",
+      "command": "mvn",
+      "args": ["-B", "test", "-Dcucumber.filter.tags=@TC_LOGIN_001"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "POC: Run OTP GraphQL checks",
+      "type": "shell",
+      "command": "mvn",
+      "args": ["-B", "test", "-Dcucumber.filter.tags=@REQ_002"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "POC: Run smoke",
+      "type": "shell",
+      "command": "mvn",
+      "args": ["-B", "test", "-Dcucumber.filter.tags=@smoke"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "POC: Run all",
+      "type": "shell",
+      "command": "mvn",
+      "args": ["-B", "test"],
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

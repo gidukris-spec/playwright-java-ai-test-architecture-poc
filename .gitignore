@@ -1,0 +1,8 @@
+target/
+.idea/
+.vscode/*.log
+*.trace.zip
+playwright/.auth/
+.env
+.env.*
+!.env.example

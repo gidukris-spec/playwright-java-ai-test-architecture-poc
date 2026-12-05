@@ -1,0 +1,54 @@
+name: Playwright Java QA POC
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 2 * * 1-5"
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CUCUMBER_TAGS: ${{ github.event_name == 'schedule' && '@regression' || '@smoke' }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Scan test inputs for sensitive patterns
+        run: python3 scripts/data_guard.py .
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Install Playwright Chromium and Linux dependencies
+        run: >-
+          mvn -B -Dexec.classpathScope=test exec:java
+          -Dexec.mainClass=com.microsoft.playwright.CLI
+          "-Dexec.args=install --with-deps chromium"
+
+      - name: Run selected Cucumber suite
+        run: mvn -B test "-Dcucumber.filter.tags=${CUCUMBER_TAGS}"
+
+      - name: Upload Cucumber reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-report-${{ github.run_id }}
+          path: |
+            target/cucumber-report.html
+            target/cucumber-report.json
+          if-no-files-found: ignore
+          retention-days: 14
