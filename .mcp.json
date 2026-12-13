@@ -5,6 +5,13 @@
       "command": "npx",
       "args": ["-y", "@playwright/mcp@latest"],
       "tools": ["*"]
+    },
+    "TestDino": {
+      "command": "npx",
+      "args": ["-y", "@testdino/mcp@latest"],
+      "env": {
+        "TESTDINO_PAT": "td_pat_your_token_here"
+      }
     }
   }
 }

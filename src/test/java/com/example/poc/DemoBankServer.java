@@ -90,7 +90,7 @@ public final class DemoBankServer {
         OtpMockService otpMockService = new OtpMockService();
         otpMockService.start();
         DemoBankServer server = new DemoBankServer(otpMockService.baseUrl());
-        server.start(8080);
+        server.start(8081);
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             server.stop();
             otpMockService.stop();
