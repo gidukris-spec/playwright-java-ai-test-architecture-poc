@@ -1,6 +1,6 @@
 # Playwright Java + AI QA POC
 
-A small team POC showing the path from requirement intake to reviewed Cucumber scenarios, Playwright Java implementation, local execution, and GitHub Actions. It includes a transfer UI test plus OTP API tests using a GraphQL endpoint backed by a per-scenario WireMock service. See architecture.mmd for the workflow diagram.
+POC showing the path from requirement intake to reviewed Cucumber scenarios, Playwright Java implementation, local execution, and GitHub Actions. It includes a transfer UI test plus OTP API tests using a GraphQL endpoint backed by a per-scenario WireMock service. See architecture.mmd for the workflow diagram.
 
 ```mermaid
 flowchart TB
