@@ -15,8 +15,13 @@ import io.cucumber.java.Scenario;
 import java.io.IOException;
 
 public class BrowserHooks {
+        private final ScenarioWorld world;
+
+    public BrowserHooks(ScenarioWorld world) {
+        this.world = world;
+    }
     @Before
-    public void startScenarioServices(Scenario scenario, ScenarioWorld world) throws IOException {
+    public void startScenarioServices(Scenario scenario) throws IOException {
         world.otpMockService = new OtpMockService();
         world.otpMockService.start();
         String configuredBaseUrl = System.getenv("APP_BASE_URL");
@@ -52,7 +57,7 @@ public class BrowserHooks {
     }
 
     @After
-    public void closeScenarioResources(Scenario scenario, ScenarioWorld world) {
+    public void closeScenarioResources(Scenario scenario) {
         try {
             if (scenario.isFailed() && world.page != null) {
                 scenario.attach(world.page.screenshot(), "image/png", "failure-screenshot");
